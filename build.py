@@ -162,13 +162,14 @@ def dubbed(pool):
 
 
 def dub_meta(kind, tid, imdb, title, animation):
-    """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it or it has no poster."""
+    """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it, it has no poster or it is porn."""
     tv = kind == "SHOW"
     try:
-        r = tmdb(f"/{'tv' if tv else 'movie'}/{tid}")
+        r = tmdb(f"/{'tv' if tv else 'movie'}/{tid}", append_to_response="keywords")
     except urllib.error.HTTPError:
         return None
-    if not r.get("poster_path") or r.get("adult"):
+    keywords = {k["name"].lower() for group in r["keywords"].values() if isinstance(group, list) for k in group}
+    if not r.get("poster_path") or r.get("adult") or keywords & {"softcore", "hardcore", "pornographic film", "pink film", "sexploitation"}:
         return None
     name = r.get("name") or r.get("title")
     year = (r.get("first_air_date") or r.get("release_date") or "")[:4]
