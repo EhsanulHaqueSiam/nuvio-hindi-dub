@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -136,7 +137,14 @@ def dubbed(pool):
     for _ in range(pages):
         body = {"query": JW_QUERY, "variables": {"first": 100, "after": after, "filter": {"productionCountries": countries, "objectTypes": [kind]}}}
         req = urllib.request.Request(JUSTWATCH, data=json.dumps(body).encode(), headers={**UA, "Content-Type": "application/json"})
-        page = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["popularTitles"]
+        for wait in (15, 30, 60, 0):
+            try:
+                page = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["popularTitles"]
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or not wait:
+                    raise
+                time.sleep(wait)
         for node in (e["node"] for e in page["edges"]):
             ids = node["content"]["externalIds"]
             if ids["tmdbId"] and any("hi" in (o["audioLanguages"] or []) and o["monetizationType"] != "CINEMA" for o in node["offers"]):
@@ -177,7 +185,7 @@ def write_pages(out, kind, cid, metas):
 
 
 def build_dubs(out):
-    with cf.ThreadPoolExecutor(len(POOLS)) as ex:
+    with cf.ThreadPoolExecutor(3) as ex:
         pools = list(ex.map(dubbed, POOLS))
     rank = {}                                                   # (kind, tmdb id) -> {country: place in its popularity list}
     wanted = {}
