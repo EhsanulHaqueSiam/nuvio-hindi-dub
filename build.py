@@ -137,14 +137,19 @@ def dubbed(pool):
     for _ in range(pages):
         body = {"query": JW_QUERY, "variables": {"first": 100, "after": after, "filter": {"productionCountries": countries, "objectTypes": [kind]}}}
         req = urllib.request.Request(JUSTWATCH, data=json.dumps(body).encode(), headers={**UA, "Content-Type": "application/json"})
-        for wait in (15, 30, 60, 0):
+        page = None
+        for wait in (30, 60, 120, 240, 0):
+            time.sleep(0.7)
             try:
                 page = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["popularTitles"]
                 break
             except urllib.error.HTTPError as e:
-                if e.code != 429 or not wait:
+                if e.code != 429:
                     raise
+                print(f"JustWatch rate limit, waiting {wait}s", flush=True)
                 time.sleep(wait)
+        if page is None:                                        # keep what this pool has; DUBS' minimums catch a bad build
+            break
         for node in (e["node"] for e in page["edges"]):
             ids = node["content"]["externalIds"]
             if ids["tmdbId"] and any("hi" in (o["audioLanguages"] or []) and o["monetizationType"] != "CINEMA" for o in node["offers"]):
@@ -152,6 +157,7 @@ def dubbed(pool):
         after = page["pageInfo"]["endCursor"]
         if not page["pageInfo"]["hasNextPage"]:
             break
+    print(f"{countries[0]} {kind}: {len(found)} with Hindi audio", flush=True)
     return countries[0], kind, found
 
 
@@ -185,8 +191,7 @@ def write_pages(out, kind, cid, metas):
 
 
 def build_dubs(out):
-    with cf.ThreadPoolExecutor(3) as ex:
-        pools = list(ex.map(dubbed, POOLS))
+    pools = [dubbed(p) for p in POOLS]                          # one request at a time: JustWatch rate-limits GitHub's IPs
     rank = {}                                                   # (kind, tmdb id) -> {country: place in its popularity list}
     wanted = {}
     for country, kind, found in pools:
