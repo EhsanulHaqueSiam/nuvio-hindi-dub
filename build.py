@@ -8,7 +8,7 @@ fallback), so Nuvio pulls the real metadata and streams from the user's other ad
 Also a fixed "Hindi Kids Classics" row (KIDS): shows dubbed in Hindi for Indian TV, each checked 2026-10-31 to have
 Hindi-audio releases on TorBox.
 
-Also a second addon, OUT_DIR/dubs: one row per kind of foreign title with a Hindi dub (DUBS: Chinese dramas, Chinese anime, Korean, Turkish, South
+Also a second addon, OUT_DIR/dubs (and OUT_DIR/dubs-all, the same without the adult filter): one row per kind of foreign title with a Hindi dub (DUBS: Chinese dramas, Chinese anime, Korean, Turkish, South
 Indian, Hollywood...). JustWatch lists the audio languages of every title on Indian streaming services; a title counts
 when any offer there has Hindi audio. Rows follow JustWatch's popularity order for India, so they change by themselves.
 
@@ -162,25 +162,27 @@ def dubbed(pool):
 
 
 def dub_meta(kind, tid, imdb, title, animation):
-    """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it, it has no poster or it is porn."""
+    """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it or it has no poster."""
     tv = kind == "SHOW"
     try:
-        r = tmdb(f"/{'tv' if tv else 'movie'}/{tid}", append_to_response="keywords")
+        r = tmdb(f"/{'tv' if tv else 'movie'}/{tid}", append_to_response="keywords,external_ids")
     except urllib.error.HTTPError:
         return None
     keywords = {k["name"].lower() for group in r["keywords"].values() if isinstance(group, list) for k in group}
-    if not r.get("poster_path") or r.get("adult") or keywords & {"softcore", "hardcore", "pornographic film", "pink film", "sexploitation"}:
+    clean = not (r.get("adult") or keywords & {"softcore", "hardcore", "pornographic film", "pink film", "sexploitation"})
+    if not r.get("poster_path"):
         return None
     name = r.get("name") or r.get("title")
     year = (r.get("first_air_date") or r.get("release_date") or "")[:4]
     meta = {
-        "id": imdb or f"tmdb:{tid}", "type": "series" if tv else "movie",
+        "id": r["external_ids"].get("imdb_id") or imdb or f"tmdb:{tid}",      # JustWatch sometimes pairs the wrong IMDb id
+        "type": "series" if tv else "movie",
         "name": name if re.search(r"[A-Za-z]", name) else title,          # TMDB falls back to the original script
         "poster": f"https://image.tmdb.org/t/p/w342{r['poster_path']}",
         "background": f"https://image.tmdb.org/t/p/w1280{r['backdrop_path']}" if r.get("backdrop_path") else None,
         "description": r.get("overview"), "releaseInfo": year, "genres": [g["name"] for g in r["genres"]] + ["Hindi Dub"],
     }
-    return r["original_language"], animation or any(g["id"] == ANIMATION for g in r["genres"]), {k: v for k, v in meta.items() if v}
+    return r["original_language"], animation or any(g["id"] == ANIMATION for g in r["genres"]), {k: v for k, v in meta.items() if v}, clean
 
 
 def write_pages(out, kind, cid, metas):
@@ -201,18 +203,20 @@ def build_dubs(out):
             wanted[kind, tid] = (kind, tid, *rest)
     with cf.ThreadPoolExecutor(16) as ex:
         titles = [(rank[key], t) for key, t in zip(wanted, ex.map(lambda w: dub_meta(*w), wanted.values())) if t]
-    for cid, _, kind, home, test, fewest in DUBS:
-        mine = sorted((t for t in titles if t[1][2]["type"] == kind and test(*t[1][:2])), key=lambda t: t[0].get(home, 10**6))
-        metas = list({t[1][2]["id"]: t[1][2] for t in mine}.values())
-        assert len(metas) >= fewest, f"{cid} has only {len(metas)} titles; keeping the last published build"
-        write_pages(out, kind, cid, metas)
-    (out / "manifest.json").write_text(json.dumps({
-        "id": "community.hindidub.all", "version": f"1.0.{datetime.date.today():%Y%m%d}",
-        "name": "Hindi Dubbed", "description": "Chinese, Korean, Turkish, South Indian, Hollywood and anime titles that stream with Hindi audio in India.",
-        "resources": ["catalog"], "types": ["series", "movie"], "idPrefixes": ["tt", "tmdb:"],
-        "catalogs": [{"type": kind, "id": cid, "name": name, "extra": [{"name": "skip"}]} for cid, name, kind, *_ in DUBS],
-        "behaviorHints": {"configurable": False},
-    }, ensure_ascii=False, indent=1))
+    for folder, wants in (("dubs", lambda clean: clean), ("dubs-all", lambda clean: True)):     # family copy, unfiltered copy
+        for cid, _, kind, home, test, fewest in DUBS:
+            mine = sorted((t for t in titles if t[1][2]["type"] == kind and test(*t[1][:2]) and wants(t[1][3])), key=lambda t: t[0].get(home, 10**6))
+            metas = list({t[1][2]["id"]: t[1][2] for t in mine}.values())
+            assert len(metas) >= fewest, f"{cid} has only {len(metas)} titles; keeping the last published build"
+            write_pages(out / folder, kind, cid, metas)
+        (out / folder / "manifest.json").write_text(json.dumps({
+            "id": "community.hindidub.all", "version": f"1.0.{datetime.date.today():%Y%m%d}",
+            "name": "Hindi Dubbed", "description": "Chinese, Korean, Turkish, South Indian, Hollywood and anime titles that stream with Hindi audio in India.",
+            "resources": ["catalog"], "types": ["series", "movie"], "idPrefixes": ["tt", "tmdb:"],
+            "catalogs": [{"type": kind, "id": cid, "name": name, "extra": [{"name": "skip"}]} for cid, name, kind, *_ in DUBS],
+            "behaviorHints": {"configurable": False},
+        }, ensure_ascii=False, indent=1))
+    print("only in the unfiltered copy:", [t[1][2]["name"] for t in titles if not t[1][3]])
 
 
 def main(out):
@@ -233,7 +237,7 @@ def main(out):
         items = sorted((s for s in shows.values() if s["type"] == kind), key=lambda s: s["_day"], reverse=True)
         metas = [{k: v for k, v in s.items() if k != "_day" and v} | {"releaseInfo": f"Hindi {s['_day']:%b %Y}", "genres": ["Anime", "Hindi Dub"]} for s in items]
         write_pages(out, kind, cid, metas)
-    build_dubs(out / "dubs")
+    build_dubs(out)
     with cf.ThreadPoolExecutor(8) as ex:
         kids = [{k: v for k, v in m.items() if v} for m in ex.map(kid, KIDS)]
     d = out / "catalog" / "series"
