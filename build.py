@@ -8,6 +8,10 @@ fallback), so Nuvio pulls the real metadata and streams from the user's other ad
 Also a fixed "Hindi Kids Classics" row (KIDS): shows dubbed in Hindi for Indian TV, each checked 2026-10-31 to have
 Hindi-audio releases on TorBox.
 
+Also a second addon, OUT_DIR/dubs: one row per kind of foreign title with a Hindi dub (DUBS: Chinese dramas, Chinese anime, Korean, Turkish, South
+Indian, Hollywood...). JustWatch lists the audio languages of every title on Indian streaming services; a title counts
+when any offer there has Hindi audio. Rows follow JustWatch's popularity order for India, so they change by themselves.
+
 Usage: TMDB_API_KEY=... build.py OUT_DIR
 """
 import concurrent.futures as cf
@@ -17,6 +21,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -27,6 +32,36 @@ PAGE = 100
 KEY = os.environ["TMDB_API_KEY"]
 # TMDB tv ids, row order: Doraemon, Shinchan, Ninja Hattori, Pokemon, Oggy, Ben 10, Beyblade, Kiteretsu
 KIDS = [65733, 30623, 80885, 60572, 2777, 4686, 54728, 80609]
+
+
+JUSTWATCH = "https://apis.justwatch.com/graphql"
+JW_QUERY = """query P($first: Int!, $after: String, $filter: TitleFilter) {
+  popularTitles(country: IN, first: $first, after: $after, filter: $filter, sortBy: POPULAR) {
+    pageInfo { endCursor hasNextPage }
+    edges { node {
+      content(country: IN, language: "en") { title externalIds { imdbId tmdbId } }
+      offers(country: IN, platform: WEB) { monetizationType audioLanguages }
+    } } } }"""
+# What to ask JustWatch for: (production countries, SHOW/MOVIE, pages of 100)
+POOLS = [(("CN", "TW", "HK"), "SHOW", 9), (("CN", "TW", "HK"), "MOVIE", 8), (("KR",), "SHOW", 8), (("KR",), "MOVIE", 6),
+         (("JP",), "SHOW", 10), (("JP",), "MOVIE", 6), (("TR", "TH", "ES", "MX", "BR", "CO"), "SHOW", 6),
+         (("IN",), "MOVIE", 14), (("US", "GB"), "MOVIE", 8), (("US", "GB"), "SHOW", 7)]
+CHINESE, SOUTH, ANIMATION = {"zh", "cn"}, {"ta", "te", "ml", "kn"}, 16
+# (catalog id, row name, kind, home country whose popularity order the row follows, test on original language + is-animation,
+#  fewest titles a healthy build has)
+DUBS = [
+    ("hindi-dub-chinese", "Chinese Dramas in Hindi", "series", "CN", lambda l, a: l in CHINESE and not a, 40),
+    ("hindi-dub-chinese-anime", "Chinese Anime in Hindi", "series", "CN", lambda l, a: l in CHINESE and a, 5),
+    ("hindi-dub-chinese-movies", "Chinese Movies in Hindi", "movie", "CN", lambda l, a: l in CHINESE, 20),
+    ("hindi-dub-korean", "Korean Dramas in Hindi", "series", "KR", lambda l, a: l == "ko" and not a, 40),
+    ("hindi-dub-korean-movies", "Korean Movies in Hindi", "movie", "KR", lambda l, a: l == "ko", 20),
+    ("hindi-dub-anime-popular", "Popular Anime in Hindi", "series", "JP", lambda l, a: l == "ja" and a, 40),
+    ("hindi-dub-anime-films", "Anime Movies in Hindi", "movie", "JP", lambda l, a: l == "ja" and a, 5),
+    ("hindi-dub-world", "Turkish and World Shows in Hindi", "series", "TR", lambda l, a: l in {"tr", "th", "es", "pt"} and not a, 10),
+    ("hindi-dub-south", "South Movies in Hindi", "movie", "IN", lambda l, a: l in SOUTH, 40),
+    ("hindi-dub-hollywood", "Hollywood Movies in Hindi", "movie", "US", lambda l, a: l == "en", 40),
+    ("hindi-dub-hollywood-shows", "Hollywood Shows in Hindi", "series", "US", lambda l, a: l == "en", 40),
+]
 
 
 def fetch(url):
@@ -90,6 +125,78 @@ def kid(tid):
     }
 
 
+def dubbed(pool):
+    """(tmdb id, imdb id, English title) of every title in the pool that streams in India with Hindi audio, most popular first."""
+    countries, kind, pages = pool
+    found, after = [], None
+    for _ in range(pages):
+        body = {"query": JW_QUERY, "variables": {"first": 100, "after": after, "filter": {"productionCountries": countries, "objectTypes": [kind]}}}
+        req = urllib.request.Request(JUSTWATCH, data=json.dumps(body).encode(), headers={**UA, "Content-Type": "application/json"})
+        page = json.loads(urllib.request.urlopen(req, timeout=60).read())["data"]["popularTitles"]
+        for node in (e["node"] for e in page["edges"]):
+            ids = node["content"]["externalIds"]
+            if ids["tmdbId"] and any("hi" in (o["audioLanguages"] or []) and o["monetizationType"] != "CINEMA" for o in node["offers"]):
+                found.append((ids["tmdbId"], ids["imdbId"], node["content"]["title"]))
+        after = page["pageInfo"]["endCursor"]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+    return countries[0], kind, found
+
+
+def dub_meta(kind, tid, imdb, title):
+    """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it or it has no poster."""
+    tv = kind == "SHOW"
+    try:
+        r = tmdb(f"/{'tv' if tv else 'movie'}/{tid}")
+    except urllib.error.HTTPError:
+        return None
+    if not r.get("poster_path") or r.get("adult"):
+        return None
+    name = r.get("name") or r.get("title")
+    year = (r.get("first_air_date") or r.get("release_date") or "")[:4]
+    meta = {
+        "id": imdb or f"tmdb:{tid}", "type": "series" if tv else "movie",
+        "name": name if re.search(r"[A-Za-z]", name) else title,          # TMDB falls back to the original script
+        "poster": f"https://image.tmdb.org/t/p/w342{r['poster_path']}",
+        "background": f"https://image.tmdb.org/t/p/w1280{r['backdrop_path']}" if r.get("backdrop_path") else None,
+        "description": r.get("overview"), "releaseInfo": year, "genres": [g["name"] for g in r["genres"]] + ["Hindi Dub"],
+    }
+    return r["original_language"], any(g["id"] == ANIMATION for g in r["genres"]), {k: v for k, v in meta.items() if v}
+
+
+def write_pages(out, kind, cid, metas):
+    (out / "catalog" / kind / cid).mkdir(parents=True, exist_ok=True)
+    for start in range(0, max(len(metas), 1), PAGE):
+        name = f"{cid}.json" if start == 0 else f"{cid}/skip={start}.json"
+        (out / "catalog" / kind / name).write_text(json.dumps({"metas": metas[start:start + PAGE]}, ensure_ascii=False))
+    print(f"{cid}: {len(metas)} titles")
+
+
+def build_dubs(out):
+    with cf.ThreadPoolExecutor(4) as ex:
+        pools = list(ex.map(dubbed, POOLS))
+    rank = {}                                                   # (kind, tmdb id) -> {country: place in its popularity list}
+    wanted = {}
+    for country, kind, found in pools:
+        for place, (tid, imdb, title) in enumerate(found):
+            rank.setdefault((kind, tid), {}).setdefault(country, place)
+            wanted[kind, tid] = (kind, tid, imdb, title)
+    with cf.ThreadPoolExecutor(16) as ex:
+        titles = [(rank[key], t) for key, t in zip(wanted, ex.map(lambda w: dub_meta(*w), wanted.values())) if t]
+    for cid, _, kind, home, test, fewest in DUBS:
+        mine = sorted((t for t in titles if t[1][2]["type"] == kind and test(*t[1][:2])), key=lambda t: t[0].get(home, 10**6))
+        metas = list({t[1][2]["id"]: t[1][2] for t in mine}.values())
+        assert len(metas) >= fewest, f"{cid} has only {len(metas)} titles; keeping the last published build"
+        write_pages(out, kind, cid, metas)
+    (out / "manifest.json").write_text(json.dumps({
+        "id": "community.hindidub.all", "version": f"1.0.{datetime.date.today():%Y%m%d}",
+        "name": "Hindi Dubbed", "description": "Chinese, Korean, Turkish, South Indian, Hollywood and anime titles that stream with Hindi audio in India.",
+        "resources": ["catalog"], "types": ["series", "movie"], "idPrefixes": ["tt", "tmdb:"],
+        "catalogs": [{"type": kind, "id": cid, "name": name, "extra": [{"name": "skip"}]} for cid, name, kind, *_ in DUBS],
+        "behaviorHints": {"configurable": False},
+    }, ensure_ascii=False, indent=1))
+
+
 def main(out):
     latest = {}
     for title, day in rows():
@@ -107,12 +214,8 @@ def main(out):
     for kind, cid, _ in catalogs:
         items = sorted((s for s in shows.values() if s["type"] == kind), key=lambda s: s["_day"], reverse=True)
         metas = [{k: v for k, v in s.items() if k != "_day" and v} | {"releaseInfo": f"Hindi {s['_day']:%b %Y}", "genres": ["Anime", "Hindi Dub"]} for s in items]
-        d = out / "catalog" / kind / cid
-        d.mkdir(parents=True, exist_ok=True)
-        for start in range(0, max(len(metas), 1), PAGE):
-            name = f"{cid}.json" if start == 0 else f"{cid}/skip={start}.json"
-            (out / "catalog" / kind / name).write_text(json.dumps({"metas": metas[start:start + PAGE]}, ensure_ascii=False))
-        print(f"{cid}: {len(metas)} titles")
+        write_pages(out, kind, cid, metas)
+    build_dubs(out / "dubs")
     with cf.ThreadPoolExecutor(8) as ex:
         kids = [{k: v for k, v in m.items() if v} for m in ex.map(kid, KIDS)]
     d = out / "catalog" / "series"

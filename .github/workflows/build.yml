@@ -1,8 +1,8 @@
 # Rebuilds the catalog from the Hindi-dub lineup and force-pushes it to gh-pages, which GitHub Pages serves.
-# Weekly is enough: Crunchyroll adds Hindi dubs a few times a month.
+# Daily: the popularity order and the dub list on JustWatch both move every day.
 name: build
 on:
-  schedule: [{ cron: "0 3 * * 1" }]
+  schedule: [{ cron: "0 3 * * *" }]
   workflow_dispatch:
   push: { branches: [main] }
 permissions: { contents: write }
