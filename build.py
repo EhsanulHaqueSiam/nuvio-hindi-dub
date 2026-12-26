@@ -39,13 +39,13 @@ JW_QUERY = """query P($first: Int!, $after: String, $filter: TitleFilter) {
   popularTitles(country: IN, first: $first, after: $after, filter: $filter, sortBy: POPULAR) {
     pageInfo { endCursor hasNextPage }
     edges { node {
-      content(country: IN, language: "en") { title externalIds { imdbId tmdbId } }
+      content(country: IN, language: "en") { title genres { shortName } externalIds { imdbId tmdbId } }
       offers(country: IN, platform: WEB) { monetizationType audioLanguages }
     } } } }"""
 # What to ask JustWatch for: (production countries, SHOW/MOVIE, pages of 100)
 POOLS = [(("CN", "TW", "HK"), "SHOW", 9), (("CN", "TW", "HK"), "MOVIE", 8), (("KR",), "SHOW", 8), (("KR",), "MOVIE", 6),
-         (("JP",), "SHOW", 10), (("JP",), "MOVIE", 6), (("TR", "TH", "ES", "MX", "BR", "CO"), "SHOW", 6),
-         (("IN",), "MOVIE", 14), (("US", "GB"), "MOVIE", 8), (("US", "GB"), "SHOW", 7)]
+         (("JP",), "SHOW", 18), (("JP",), "MOVIE", 12), (("TR", "TH", "ES", "MX", "BR", "CO"), "SHOW", 6),
+         (("FR", "ES", "TH", "TR", "ID", "IT", "DE", "RU", "MX"), "MOVIE", 9), (("IN",), "MOVIE", 14), (("US", "GB"), "MOVIE", 8), (("US", "GB"), "SHOW", 7)]
 CHINESE, SOUTH, ANIMATION = {"zh", "cn"}, {"ta", "te", "ml", "kn"}, 16
 # (catalog id, row name, kind, home country whose popularity order the row follows, test on original language + is-animation,
 #  fewest titles a healthy build has)
@@ -57,7 +57,11 @@ DUBS = [
     ("hindi-dub-korean-movies", "Korean Movies in Hindi", "movie", "KR", lambda l, a: l == "ko", 20),
     ("hindi-dub-anime-popular", "Popular Anime in Hindi", "series", "JP", lambda l, a: l == "ja" and a, 40),
     ("hindi-dub-anime-films", "Anime Movies in Hindi", "movie", "JP", lambda l, a: l == "ja" and a, 5),
+    ("hindi-dub-japanese", "Japanese Dramas in Hindi", "series", "JP", lambda l, a: l == "ja" and not a, 3),
+    ("hindi-dub-japanese-movies", "Japanese Movies in Hindi", "movie", "JP", lambda l, a: l == "ja" and not a, 5),
     ("hindi-dub-world", "Turkish and World Shows in Hindi", "series", "TR", lambda l, a: l in {"tr", "th", "es", "pt"} and not a, 10),
+    ("hindi-dub-world-movies", "World Movies in Hindi", "movie", "FR",
+     lambda l, a: l not in CHINESE | SOUTH | {"ko", "ja", "en", "hi", "bn", "mr", "pa", "gu", "ur", "bho"}, 10),
     ("hindi-dub-south", "South Movies in Hindi", "movie", "IN", lambda l, a: l in SOUTH, 40),
     ("hindi-dub-hollywood", "Hollywood Movies in Hindi", "movie", "US", lambda l, a: l == "en", 40),
     ("hindi-dub-hollywood-shows", "Hollywood Shows in Hindi", "series", "US", lambda l, a: l == "en", 40),
@@ -126,7 +130,7 @@ def kid(tid):
 
 
 def dubbed(pool):
-    """(tmdb id, imdb id, English title) of every title in the pool that streams in India with Hindi audio, most popular first."""
+    """(tmdb id, imdb id, English title, is-animation) of every title in the pool that streams in India with Hindi audio, most popular first."""
     countries, kind, pages = pool
     found, after = [], None
     for _ in range(pages):
@@ -136,14 +140,14 @@ def dubbed(pool):
         for node in (e["node"] for e in page["edges"]):
             ids = node["content"]["externalIds"]
             if ids["tmdbId"] and any("hi" in (o["audioLanguages"] or []) and o["monetizationType"] != "CINEMA" for o in node["offers"]):
-                found.append((ids["tmdbId"], ids["imdbId"], node["content"]["title"]))
+                found.append((ids["tmdbId"], ids["imdbId"], node["content"]["title"], any(g["shortName"] == "ani" for g in node["content"]["genres"])))
         after = page["pageInfo"]["endCursor"]
         if not page["pageInfo"]["hasNextPage"]:
             break
     return countries[0], kind, found
 
 
-def dub_meta(kind, tid, imdb, title):
+def dub_meta(kind, tid, imdb, title, animation):
     """Meta for one dubbed title plus what DUBS sorts it by; None when TMDB lost it or it has no poster."""
     tv = kind == "SHOW"
     try:
@@ -161,7 +165,7 @@ def dub_meta(kind, tid, imdb, title):
         "background": f"https://image.tmdb.org/t/p/w1280{r['backdrop_path']}" if r.get("backdrop_path") else None,
         "description": r.get("overview"), "releaseInfo": year, "genres": [g["name"] for g in r["genres"]] + ["Hindi Dub"],
     }
-    return r["original_language"], any(g["id"] == ANIMATION for g in r["genres"]), {k: v for k, v in meta.items() if v}
+    return r["original_language"], animation or any(g["id"] == ANIMATION for g in r["genres"]), {k: v for k, v in meta.items() if v}
 
 
 def write_pages(out, kind, cid, metas):
@@ -173,14 +177,14 @@ def write_pages(out, kind, cid, metas):
 
 
 def build_dubs(out):
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(len(POOLS)) as ex:
         pools = list(ex.map(dubbed, POOLS))
     rank = {}                                                   # (kind, tmdb id) -> {country: place in its popularity list}
     wanted = {}
     for country, kind, found in pools:
-        for place, (tid, imdb, title) in enumerate(found):
+        for place, (tid, *rest) in enumerate(found):
             rank.setdefault((kind, tid), {}).setdefault(country, place)
-            wanted[kind, tid] = (kind, tid, imdb, title)
+            wanted[kind, tid] = (kind, tid, *rest)
     with cf.ThreadPoolExecutor(16) as ex:
         titles = [(rank[key], t) for key, t in zip(wanted, ex.map(lambda w: dub_meta(*w), wanted.values())) if t]
     for cid, _, kind, home, test, fewest in DUBS:

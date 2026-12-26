@@ -6,7 +6,7 @@ plus a fixed **Hindi Kids Classics** row (Doraemon, Shinchan, Ninja Hattori, Pok
 metadata and stream addons handle the rest.
 
 A second addon, **Hindi Dubbed** (`dubs/manifest.json`), has one row per kind of foreign title with a Hindi dub (`DUBS` in `build.py`): Chinese dramas, Chinese anime, Chinese
-movies, Korean dramas and movies, popular anime, anime movies, Turkish and world shows, South Indian movies, Hollywood movies
+movies, Korean dramas and movies, popular anime, anime movies, Japanese dramas and movies, Turkish and world shows, world movies, South Indian movies, Hollywood movies
 and shows. A title counts when JustWatch lists Hindi audio for it on any Indian streaming service. Rebuilt daily; a build that
 comes back too small fails, so the last good one stays up.
 
