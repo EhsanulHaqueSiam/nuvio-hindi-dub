@@ -1,0 +1,162 @@
+{
+ "id": "community.hindidub.all",
+ "version": "1.0.20270102",
+ "name": "Hindi Dubbed",
+ "description": "Chinese, Korean, Turkish, South Indian, Hollywood and anime titles that stream with Hindi audio in India.",
+ "resources": [
+  "catalog"
+ ],
+ "types": [
+  "series",
+  "movie"
+ ],
+ "idPrefixes": [
+  "tt",
+  "tmdb:"
+ ],
+ "catalogs": [
+  {
+   "type": "series",
+   "id": "hindi-dub-chinese",
+   "name": "Chinese Dramas in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-chinese-anime",
+   "name": "Chinese Anime in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-chinese-movies",
+   "name": "Chinese Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-korean",
+   "name": "Korean Dramas in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-korean-movies",
+   "name": "Korean Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-anime-popular",
+   "name": "Popular Anime in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-anime-films",
+   "name": "Anime Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-japanese",
+   "name": "Japanese Dramas in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-japanese-movies",
+   "name": "Japanese Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-world",
+   "name": "Turkish and World Shows in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-world-movies",
+   "name": "World Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-south",
+   "name": "South Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "hindi-dub-hollywood",
+   "name": "Hollywood Movies in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "hindi-dub-hollywood-shows",
+   "name": "Hollywood Shows in Hindi",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ]
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false
+ }
+}

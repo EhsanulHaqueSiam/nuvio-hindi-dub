@@ -1,0 +1,2364 @@
+{
+ "name": "Nuvio English",
+ "version": "1.0.0",
+ "scrapers": [
+  {
+   "author": "Kotlinsyd",
+   "description": "Streams from the official 111477 addon (st.111477.xyz), resolved on-device — no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/111477.js",
+   "id": "111477",
+   "name": "111477",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.6"
+  },
+  {
+   "author": "KhooLy",
+   "description": "67Movies (VidQueen servers) HLS/MP4 streams with multi-language subtitles",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/67movies.js",
+   "id": "67movies",
+   "name": "67Movies",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "Anh Pham",
+   "description": "7Movies / VidLink-upstream direct MP4 streams with subtitles (movie + TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/7movies.js",
+   "id": "7movies",
+   "name": "7Movies",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "ace",
+   "name": "Ace",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/ace.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Arabic movies — direct MP4 links 480p/720p/1080p",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/aflaam.js",
+   "id": "aflaam",
+   "name": "Aflaam",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Italian movies & series (ITA dub) from Altadefinizione, resolved on-device — no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/altadefinizione.js",
+   "id": "altadefinizione",
+   "name": "Altadefinizione",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "author": "Chole Bhature",
+   "description": "Anikoto anime streaming in Japanese SUB and English DUB, HLS 1080p",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/anikoto.js",
+   "id": "anikoto",
+   "name": "Anikoto",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "anilab-addon",
+   "name": "AniLab · Faster Streams",
+   "description": "Same sources, now faster with 0 phone RAM, anime catalogs & ASS→VTT subs. Move free at https://anilabx.dpdns.org/configure (Nuvio → Addons → Add).",
+   "filename": "https://anilab-plugin.pages.dev/m/providers/anilab-addon.js",
+   "version": "2.0.0",
+   "supportedTypes": [
+    "tv",
+    "movie"
+   ],
+   "enabled": true,
+   "hasSettings": false,
+   "contentLanguage": [
+    "en"
+   ],
+   "formats": [
+    "hls"
+   ]
+  },
+  {
+   "id": "anim3rb",
+   "name": "Anime3rb",
+   "description": "Anime3rb (anime3rb.com) — Arabic-sub anime: movies & series, direct MP4 1080p/720p/480p via vid3rb (~5-10s)",
+   "version": "1.0",
+   "author": "mo7AmMeD64",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/mo7AmMeD64/nuvio-plugins/main/providers/anim3rb.js",
+   "enabled": true,
+   "formats": [
+    "mp4"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=anime3rb.com&sz=256",
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "id": "anipm",
+   "name": "AniPM",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/anipm.js",
+   "enabled": true
+  },
+  {
+   "id": "anixo",
+   "name": "Anixo",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/anixo.js",
+   "enabled": true
+  },
+  {
+   "id": "arabfleex",
+   "name": "ArabFleex",
+   "version": "1.4.1",
+   "description": "ArabFleex (arabfleex.live) — Arabic & foreign movies and series with progressive MP4 (320p-1080p) and HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/arabfleex.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/arabfleex.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "id": "arabic-nuvio",
+   "name": "Arabic Nuvio",
+   "description": "All-in-One Arabic Nuvio Provider — Groups playback links from Shabakaty Cinemana, CEE, VixSrc, EgyBeest, Akwam, 3isk, MySeed, AlooyTv, QDrama, RamoFlix, FlixMomo & 40+ Arabic sources in one unified group.",
+   "version": "2.1.7",
+   "author": "SafaaSalam",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/SafaaSalam/Arabic-Nuvio/main/providers/arabic-nuvio.js",
+   "enabled": true,
+   "logo": "https://raw.githubusercontent.com/SafaaSalam/Arabic-Nuvio/main/assets/icons/Arabic-Nuvio.png",
+   "contentLanguage": [
+    "ar"
+   ],
+   "formats": [
+    "mp4",
+    "hls",
+    "m3u8"
+   ],
+   "supportsExternalPlayer": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Arabic movies — gateway MP4 via ArabSeed server 0",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/arabseed.js",
+   "id": "arabseed",
+   "name": "ArabSeed",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "beckman",
+   "name": "Beckman",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/beckman.js",
+   "enabled": true
+  },
+  {
+   "id": "biavox",
+   "name": "BiaVox",
+   "description": "Multi-lang movies from biavox.com",
+   "version": "1.0.0",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/biavox.js",
+   "enabled": true,
+   "formats": [
+    "m3u8"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=biavox.com&sz=256",
+   "contentLanguage": [
+    "en",
+    "fr"
+   ]
+  },
+  {
+   "id": "bogard",
+   "name": "Bogard",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/bogard.js",
+   "enabled": true
+  },
+  {
+   "id": "bonclay",
+   "name": "BonClay",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/bonclay.js",
+   "enabled": true
+  },
+  {
+   "id": "brellor",
+   "name": "Brellor.",
+   "description": "Internet Archive • Classic/Vintage",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/brellor.js",
+   "enabled": true,
+   "formats": [
+    "m3u8",
+    "mp4",
+    "mkv"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/brellor.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "buggy",
+   "name": "Buggy",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/buggy.js",
+   "enabled": true
+  },
+  {
+   "id": "cee",
+   "name": "Cee",
+   "description": "Cee (cee.buzz): films and series with Arabic subtitles. Works inside Iraq only.",
+   "version": "1.0.2",
+   "author": "CinemaHome",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/mo7AmMeD64/nuvio-plugins/main/providers/cee.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=cee.buzz&sz=256"
+  },
+  {
+   "id": "ceebuzz",
+   "name": "CEE.BUZZ",
+   "version": "1.4.1",
+   "description": "CEE.BUZZ (cee.buzz) — Iraqi-ISP on-device direct progressive MP4 movies & series (supports custom Cloudflare Tunnel mirror).",
+   "filename": "https://akotv.sweenyxq.me/providers/ceebuzz.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/ceebuzz.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "id": "cimacloud",
+   "name": "Cima Cloud",
+   "description": "Cima Cloud (cima-cloud.com) — full Arabic catalog: movies, series & anime, HLS/MP4 via the app's own API with token attestation (~5-10s)",
+   "version": "1.0",
+   "author": "mo7AmMeD64",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/mo7AmMeD64/nuvio-plugins/main/providers/cimacloud.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=cima-cloud.com&sz=256",
+   "contentLanguage": [
+    "ar"
+   ]
+  },
+  {
+   "author": "KennethJYS",
+   "description": "Películas en Latino desde CineCalidad. Vimeos, VOE, StreamWish.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/cinecalidad.js",
+   "id": "cinecalidad",
+   "name": "CineCalidad",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.8"
+  },
+  {
+   "id": "cinemabox",
+   "name": "CinemaBox",
+   "description": "Cinema Box (cinema.albox.co) — movies & series, Arabic subtitles, split-season auto-matching, MP4 480p/720p/1080p (~5s)",
+   "version": "1.5",
+   "author": "mo7AmMeD64",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/mo7AmMeD64/nuvio-plugins/main/providers/cinemabox.js",
+   "enabled": true,
+   "formats": [
+    "mp4"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=cinema.albox.co&sz=256",
+   "contentLanguage": [
+    "en",
+    "ar"
+   ]
+  },
+  {
+   "id": "cinemana",
+   "name": "Cinemana",
+   "description": "Shabakaty Cinemana: films and series with Arabic subtitles. Works inside Iraq only.",
+   "version": "1.0.2",
+   "author": "CinemaHome",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://raw.githubusercontent.com/mo7AmMeD64/nuvio-plugins/main/providers/cinemana.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=cinemana.shabakaty.cc&sz=256"
+  },
+  {
+   "id": "cinemm",
+   "name": "CineMM",
+   "description": "Direct MP4 streams from cinemm.com",
+   "version": "1.0.0",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/cinemm.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "mkv"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=cinemm.com&sz=256",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "clover",
+   "name": "Clover",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/clover.js",
+   "enabled": true
+  },
+  {
+   "id": "crocodile",
+   "name": "Crocodile",
+   "description": "Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/crocodile.js",
+   "enabled": true
+  },
+  {
+   "author": "Nuvio Team",
+   "description": "Bollywood, Hollywood, and South Indian movies, in Dual Language",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/desiflix.js",
+   "id": "desiflix",
+   "name": "DesiFlix",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Standalone on-device scraper — streams from Dexter, no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/dexter.js",
+   "id": "dexter",
+   "name": "Dexter",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "dimatoon",
+   "name": "DimaToon",
+   "version": "1.4.1",
+   "description": "DimaToon (dima-toon.com) — Arabic-dubbed and subtitled cartoons & anime with direct progressive MP4 downloads.",
+   "filename": "https://akotv.sweenyxq.me/providers/dimatoon.js",
+   "supportedTypes": [
+    "tv",
+    "movie"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/dimatoon.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4"
+   ],
+   "contentLanguage": [
+    "ar"
+   ]
+  },
+  {
+   "id": "doflamingo",
+   "name": "Doflamingo",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/doflamingo.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Chinese anime (donghua) with multi-language subtitles from DonghuaStream, resolved on-device — no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/donghuastream.js",
+   "id": "donghuastream",
+   "name": "DonghuaStream",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Arabic movies — HLS via Egywatch API servers (measured quality, dead rows dropped)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/egywatch.js",
+   "id": "egywatch",
+   "name": "Egywatch",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "embedmovies",
+   "name": "EmbedMovies",
+   "description": "Filmes e séries, incluindo anime • Qualidade encontrada: até 720p • Áudio: dublado ou legendado.",
+   "version": "0.1.4",
+   "filename": "https://raw.githubusercontent.com/kaminarizz/Kamirama-Plugin/main/providers/embedmovies.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "contentLanguage": [
+    "pt-BR"
+   ],
+   "formats": [
+    "hls"
+   ],
+   "hasSettings": true,
+   "supportsExternalPlayer": true
+  },
+  {
+   "id": "emeth",
+   "name": "Emeth",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/emeth.js",
+   "enabled": true
+  },
+  {
+   "id": "enel",
+   "name": "Enel",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/enel.js",
+   "enabled": true
+  },
+  {
+   "id": "esheeeq",
+   "name": "Esheeeq",
+   "version": "1.4.1",
+   "description": "Esheeeq (esheeeq.my) — Arabic-subtitled & dubbed Turkish drama movies and series with MP4 and HLS streams.",
+   "filename": "https://akotv.sweenyxq.me/providers/esheeeq.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/esheeeq.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "tr",
+    "en"
+   ]
+  },
+  {
+   "id": "esvyl",
+   "name": "Esvyl.",
+   "description": "VidBolt • Up-to 2160p • Mainstream • Anime",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/esvyl.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/esvyl.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "evyrith",
+   "name": "Evyrith.",
+   "description": "Vidrock • Up-to 2160p • Mainstream",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/evyrith.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/evyrith.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "fastrion",
+   "name": "Fastrion.",
+   "description": "SweetFox • Up-to 2160p • Mainstream",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/fastrion.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8",
+    "mkv"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/fastrion.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "fendrix",
+   "name": "Fendrix.",
+   "description": "Cinejoy • Up-to 2160p • Mainstream",
+   "version": "1.6.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/fendrix.js",
+   "enabled": true,
+   "formats": [
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/fendrix.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Hindi/Bollywood movies and Hindi-dubbed series via filmnox.com — direct-download MKV files (480p–2160p).",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/filmnox.js",
+   "id": "filmnox",
+   "name": "FilmNox",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.6"
+  },
+  {
+   "id": "flixcloud",
+   "name": "FlixCloud",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/flixcloud.js",
+   "enabled": true
+  },
+  {
+   "author": "Chole Bhature",
+   "description": "Flixtrz direct HLS streams (movie + TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/flixtrz.js",
+   "id": "flixtrz",
+   "name": "Flixtrz",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "yorik100",
+   "description": "Frembed French VF/VOSTFR HLS streams via Uqload (movie + TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/frembed.js",
+   "id": "frembed",
+   "name": "Frembed",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "fujitora",
+   "name": "Fujitora",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/fujitora.js",
+   "enabled": true
+  },
+  {
+   "id": "fyndra",
+   "name": "Fyndra.",
+   "description": "FshareTV • Vintage Movies",
+   "version": "1.4.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/fyndra.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8",
+    "mkv"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/fyndra.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "garp",
+   "name": "Garp",
+   "description": "Film",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/garp.js",
+   "enabled": true
+  },
+  {
+   "author": "Chole Bhature",
+   "description": "GokuHD direct MP4/MKV movie streams, Hindi/English audio",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/gokuhd.js",
+   "id": "gokuhd",
+   "name": "GokuHD",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "gorosei",
+   "name": "Gorosei",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/gorosei.js",
+   "enabled": true
+  },
+  {
+   "author": "KennethJYS",
+   "description": "Streams en Latino desde HackStore.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/hackstore.js",
+   "id": "hackstore",
+   "name": "HackStore",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.7"
+  },
+  {
+   "id": "hancock",
+   "name": "Hancock",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/hancock.js",
+   "enabled": true
+  },
+  {
+   "id": "hawkins",
+   "name": "Hawkins",
+   "description": "Film",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/hawkins.js",
+   "enabled": true
+  },
+  {
+   "id": "hdfilme",
+   "name": "HDFilme",
+   "description": "German TV series & movies from hdfilme.win via meinecloud",
+   "version": "1.0.0",
+   "author": "krimek",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/hdfilme.js",
+   "enabled": true,
+   "formats": [
+    "m3u8"
+   ],
+   "logo": "https://hdfilme.win/templates/hdfilme/images/logo-hdfilme.svg",
+   "contentLanguage": [
+    "de"
+   ]
+  },
+  {
+   "author": "InvalidPandaa",
+   "description": "Huhu.to German streams (movie + TV), adapted by Kotlinsyd",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/huhuto.js",
+   "id": "huhuto",
+   "name": "Huhu",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "imu",
+   "name": "Imu",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/imu.js",
+   "enabled": true
+  },
+  {
+   "author": "port: @keyiflerolsun / nuvio: Wekmed",
+   "description": "Turkish movies — Turkish dub/sub HLS via JetFilmizle (measured quality)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/jetfilmizle.js",
+   "id": "jetfilmizle",
+   "name": "JetFilmizle",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "joyboy",
+   "name": "JoyBoy",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/joyboy.js",
+   "enabled": true
+  },
+  {
+   "id": "jyniq",
+   "name": "Jyniq.",
+   "description": "Wikimedia • Classic/Vintage",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/jyniq.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/jyniq.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "kaido",
+   "name": "Kaido",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/kaido.js",
+   "enabled": true
+  },
+  {
+   "id": "kalgara",
+   "name": "Kalgara",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/kalgara.js",
+   "enabled": true
+  },
+  {
+   "id": "katakuri",
+   "name": "Katakuri",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/katakuri.js",
+   "enabled": true
+  },
+  {
+   "id": "kethrax",
+   "name": "Kethrax.",
+   "description": "VixSrc • Italian & English",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/kethrax.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/kethrax.png",
+   "contentLanguage": [
+    "en",
+    "it"
+   ]
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "KickAssAnime anime SUB and DUB HLS streams up to 1080p",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/kickassanime.js",
+   "id": "kickassanime",
+   "name": "KickAssAnime",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Ukrainian movies — HLS via ashdi.vip (measured quality)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/kinostrain.js",
+   "id": "kinostrain",
+   "name": "Kinostrain",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "kisskh",
+   "name": "KissKH",
+   "description": "Asian dramas and movies from kisskh.nl with custom AES decryption",
+   "version": "1.0.0",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/kisskh.js",
+   "enabled": true,
+   "formats": [
+    "m3u8",
+    "mp4"
+   ],
+   "logo": "https://kisskh.nl/assets/icons/icon-96x96.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "koby",
+   "name": "Koby",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/koby.js",
+   "enabled": true
+  },
+  {
+   "id": "krmzy",
+   "name": "Krmzy",
+   "version": "1.4.1",
+   "description": "Krmzy (krmzy.org) — Turkish subtitled & dubbed drama series and latest episodes with direct Mail.ru Cloud MP4 downloads plus ArabHD, Youdboox, and Estream.",
+   "filename": "https://akotv.sweenyxq.me/providers/krmzy.js",
+   "supportedTypes": [
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/krmzy.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "tr"
+   ]
+  },
+  {
+   "id": "kryxalia",
+   "name": "Kryxalia.",
+   "description": "Vidly • Up-to 2160p • Mainstream • Regional",
+   "version": "1.5.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/kryxalia.js",
+   "enabled": true,
+   "formats": [
+    "m3u8"
+   ],
+   "logo": "",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "kuma",
+   "name": "Kuma",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/kuma.js",
+   "enabled": true
+  },
+  {
+   "id": "kuzan",
+   "name": "Kuzan",
+   "description": "Film",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/kuzan.js",
+   "enabled": true
+  },
+  {
+   "id": "law",
+   "name": "Law",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/law.js",
+   "enabled": true
+  },
+  {
+   "id": "lenyr",
+   "name": "Lenyr.",
+   "description": "AniZone • Multi Dub • Anime",
+   "version": "2.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/lenyr.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/lenyr.png",
+   "contentLanguage": [
+    "en",
+    "jp"
+   ]
+  },
+  {
+   "id": "lili",
+   "name": "Lili",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/lili.js",
+   "enabled": true
+  },
+  {
+   "id": "loki",
+   "name": "Loki",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/loki.js",
+   "enabled": true
+  },
+  {
+   "id": "lucci",
+   "name": "Lucci",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/lucci.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Chinese anime (donghua) with English subtitles from Lucifer Donghua, resolved on-device — no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/luciferdonghua.js",
+   "id": "luciferdonghua",
+   "name": "LuciferDonghua",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "maelith",
+   "name": "Maelith.",
+   "description": "Mapple • Up-to 2160p • Mainstream",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/maelith.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/maelith.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "magellan",
+   "name": "Magellan",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/magellan.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Standalone on-device scraper — streams from MalluMV, no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/mallumv.js",
+   "id": "mallumv",
+   "name": "MalluMV",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.7"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Standalone on-device scraper — streams from Mapple, no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/mapple.js",
+   "id": "mapple",
+   "name": "Mapple",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "marco",
+   "name": "Marco",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/marco.js",
+   "enabled": true
+  },
+  {
+   "id": "megaembedapi",
+   "name": "MegaEmbedAPI",
+   "description": "Filmes • Qualidades encontradas: 360p e 720p • Áudio: dublado ou original, conforme o filme.",
+   "version": "0.1.6",
+   "filename": "https://raw.githubusercontent.com/kaminarizz/Kamirama-Plugin/main/providers/megaembedapi.js",
+   "supportedTypes": [
+    "movie"
+   ],
+   "enabled": true,
+   "contentLanguage": [
+    "pt-BR"
+   ],
+   "formats": [
+    "mp4"
+   ],
+   "hasSettings": true,
+   "supportsExternalPlayer": true
+  },
+  {
+   "id": "megaplay",
+   "name": "MegaPlay",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/megaplay.js",
+   "enabled": true
+  },
+  {
+   "id": "mihawk",
+   "name": "Mihawk",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/mihawk.js",
+   "enabled": true
+  },
+  {
+   "author": "InvalidPandaa",
+   "description": "Moflix German movie streams, adapted by Kotlinsyd",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/moflix.js",
+   "id": "moflix",
+   "name": "Moflix",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "MoOnCrOwN",
+   "description": "En yeni filmlleri güvenli ve hızlı şekilde sunar.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/moonvidmodyfilmdizi.js",
+   "id": "moonvidmodyfilmdizi",
+   "name": "MoonVidmodyFilmDizi",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "morgans",
+   "name": "Morgans",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/morgans.js",
+   "enabled": true
+  },
+  {
+   "id": "moviebox",
+   "name": "MovieBox Arabic",
+   "version": "1.4.1",
+   "description": "MovieBox Arabic — Arabic-oriented MovieBox movies and series with Arabic audio preference and subtitles.",
+   "filename": "https://akotv.sweenyxq.me/providers/moviebox.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/moviebox.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "author": "Plavio",
+   "description": "MoviesBazar search, then the title's own page; only links that byte-verify as serving are returned (BunnyCDN HLS, Referer required)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/moviesbazar.js",
+   "id": "moviesbazar",
+   "name": "MoviesBazar",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.8"
+  },
+  {
+   "author": "wooodyhood",
+   "description": "Movies and TV series in English & French (dubbed/subtitled)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/movix.js",
+   "id": "movix",
+   "name": "Movix VF",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Anh Pham",
+   "description": "Movy direct HLS streams up to 2160p with subtitles (movie + TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/movy.js",
+   "id": "movy",
+   "name": "Movy",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Gowaru",
+   "description": "Neko-Sama French anime streaming (VF dub and VOSTFR sub), HLS",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/neko-sama.js",
+   "id": "neko-sama",
+   "name": "Neko-Sama",
+   "supportedTypes": [
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/newgate.js",
+   "enabled": true
+  },
+  {
+   "id": "noland",
+   "name": "Noland",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/noland.js",
+   "enabled": true
+  },
+  {
+   "id": "novuscloud",
+   "name": "NovusCloud",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/novuscloud.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Oppadrama Indonesian-subtitled movies and TV HLS streams",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/oppadrama.js",
+   "id": "oppadrama",
+   "name": "Oppadrama",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "Gowaru",
+   "description": "Films et séries en streaming HLS via papadustream.club (multi-qualité 360p-1080p, multi-langue).",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/papadustream.js",
+   "id": "papadustream",
+   "name": "Papadustream",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "peachify",
+   "name": "Peachify",
+   "description": "Streams from peachify.top",
+   "version": "1.0.1",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/peachify.js",
+   "enabled": true,
+   "formats": [
+    "m3u8",
+    "mp4"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=peachify.top&sz=256",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "pedro",
+   "name": "Pedro",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/pedro.js",
+   "enabled": true
+  },
+  {
+   "id": "perona",
+   "name": "Perona",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/perona.js",
+   "enabled": true
+  },
+  {
+   "author": "Plavio",
+   "description": "JS plug: finds Pixeldrain files for a title through HDHub4u posts and confirms each file through the Pixeldrain API before listing it — from your own connection, so host-side IP fences do not apply.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/pixeldrain.js",
+   "id": "pixeldrain",
+   "name": "Pixeldrain",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "2.0.8"
+  },
+  {
+   "id": "playimdb",
+   "name": "PlayIMDb",
+   "description": "Lightning fast streams from playimdb.com",
+   "version": "1.0.0",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/playimdb.js",
+   "enabled": true,
+   "formats": [
+    "m3u8"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=playimdb.com&sz=256",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "author": "wooodyhood",
+   "description": "Films and series in French (VF) / subtitled French (VOSTFR) / multi-language (MULTI) from purstream.art.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/purstream.js",
+   "id": "purstream",
+   "name": "Purstream",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "qfilm",
+   "name": "QFilm",
+   "version": "1.4.1",
+   "description": "QFilm & Q-Drama (hd.qfilm.tv / hd.q-drama.com) — Arabic, Egyptian, Gulf, Ramadan, Turkish, Asian, and foreign movies & series with MP4Plus, Uqload, and LiiiVideo HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/qfilm.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/qfilm.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en",
+    "tr"
+   ]
+  },
+  {
+   "id": "rayleigh",
+   "name": "Rayleigh",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/rayleigh.js",
+   "enabled": true
+  },
+  {
+   "author": "Nuvio Team",
+   "description": "Reanime anime streaming with automated AniList mapping and subtitle support",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/reanime.js",
+   "id": "reanime",
+   "name": "Reanime",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "roger",
+   "name": "Roger",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/roger.js",
+   "enabled": true
+  },
+  {
+   "author": "Chole Bhature",
+   "description": "RogMovies direct MP4/MKV movie streams, Hindi audio",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/rogmovies.js",
+   "id": "rogmovies",
+   "name": "RogMovies",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "rynara",
+   "name": "Rynara.",
+   "description": "Vidy • Up-to 2160p • Mainstream",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/rynara.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/rynara.png",
+   "contentLanguage": [
+    "en"
+   ],
+   "hasSettings": true
+  },
+  {
+   "id": "ryuma",
+   "name": "Ryuma",
+   "description": "Film",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/ryuma.js",
+   "enabled": true
+  },
+  {
+   "id": "saul",
+   "name": "Saul",
+   "description": "Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/saul.js",
+   "enabled": true
+  },
+  {
+   "author": "Gowaru",
+   "description": "Sekai French-subtitled anime (VOSTFR), direct MP4",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/sekai.js",
+   "id": "sekai",
+   "name": "Sekai",
+   "supportedTypes": [
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "sengoku",
+   "name": "Sengoku",
+   "description": "Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/sengoku.js",
+   "enabled": true
+  },
+  {
+   "author": "Stormunblessed",
+   "description": "SeriesFlix Spanish/Latino series HLS streams (TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/seriesflix.js",
+   "id": "seriesflix",
+   "name": "SeriesFlix",
+   "supportedTypes": [
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "KennethJYS",
+   "description": "Streams en Latino desde SeriesMetro. Fastream.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/seriesmetro.js",
+   "id": "seriesmetro",
+   "name": "SeriesMetro",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.6"
+  },
+  {
+   "id": "shakky",
+   "name": "Shakky",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/shakky.js",
+   "enabled": true
+  },
+  {
+   "id": "shanks",
+   "name": "Shanks",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/shanks.js",
+   "enabled": true
+  },
+  {
+   "id": "shiki",
+   "name": "Shiki",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/shiki.js",
+   "enabled": true
+  },
+  {
+   "id": "shiryu",
+   "name": "Shiryu",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/shiryu.js",
+   "enabled": true
+  },
+  {
+   "id": "shooflive",
+   "name": "ShoofLive",
+   "version": "1.4.1",
+   "description": "ShoofLive (shooflive.vip) — Arabic & foreign HD movies and series via AlbaPlayer MP4Plus and AnaFast HLS.",
+   "filename": "https://akotv.sweenyxq.me/providers/shooflive.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/shooflive.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "id": "shoofvod",
+   "name": "ShoofVod",
+   "version": "1.4.1",
+   "description": "ShoofVod (shoofvod.com) — Arabic movies, Ramadan dramas, and classic series via Bokra CDN MP4 and HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/shoofvod.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/shoofvod.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Sokuja Indonesian-subtitled anime direct MP4 streams (TV)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/sokuja.js",
+   "id": "sokuja",
+   "name": "Sokuja",
+   "supportedTypes": [
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "SSRmovies Hindi/dual-audio movies (480p-1080p MKV, direct Google-hosted files)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/ssrmovies.js",
+   "id": "ssrmovies",
+   "name": "SSRmovies",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "stardima",
+   "name": "StarDima",
+   "version": "1.4.1",
+   "description": "StarDima (watch.stardima.com.im) — Arabic-dubbed cartoons, anime movies, and multi-season family series.",
+   "filename": "https://akotv.sweenyxq.me/providers/stardima.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/stardima.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar"
+   ]
+  },
+  {
+   "id": "sylphera",
+   "name": "Sylphera.",
+   "description": "Cno • Up-to 2160p • Mainstream",
+   "version": "1.3.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/sylphera.js",
+   "enabled": true,
+   "formats": [
+    "m3u8",
+    "mp4",
+    "mkv"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/sylphera.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "teach",
+   "name": "Teach",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/teach.js",
+   "enabled": true
+  },
+  {
+   "id": "topcinema",
+   "name": "TopCinema",
+   "version": "1.4.1",
+   "description": "TopCinema (topcineema.co) — Arabic-subtitled foreign movies and multi-season series with MP4 and HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/topcinema.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/topcinema.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "author": "saimuelbr",
+   "description": "TopFilmes Brazilian Portuguese dubbed MP4 streams (movie)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/topfilmes.js",
+   "id": "topfilmes",
+   "name": "TopFilmes",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "turkdizi",
+   "name": "TurkDizi",
+   "description": "Test Aşamasında",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "series",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/turkdizi.js",
+   "enabled": true
+  },
+  {
+   "id": "txcima",
+   "name": "TXCima",
+   "version": "1.4.1",
+   "description": "TXCima / Taxi Elcima (1xb.txcima.com) — Arabic, foreign, Turkish, Asian, and anime movies & series with multi-server MP4/HLS.",
+   "filename": "https://akotv.sweenyxq.me/providers/txcima.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/txcima.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en"
+   ]
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Ukrainian movies — HLS via ZetVideo (measured quality)",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/uaflix.js",
+   "id": "uaflix",
+   "name": "UAFlix",
+   "supportedTypes": [
+    "movie"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "id": "uhdmovies",
+   "name": "UHDMovies",
+   "description": "4K, 1080p Hollywood movies/series from uhdmovies.food via Google Drive",
+   "version": "1.0.0",
+   "author": "piratezoro9",
+   "supportedTypes": [
+    "movie",
+    "tv",
+    "series"
+   ],
+   "filename": "https://raw.githubusercontent.com/PirateZoro9/asura-providers/refs/heads/main/providers/uhdmovies.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "mkv"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=uhdmovies.food&sz=256",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "urouge",
+   "name": "Urouge",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/urouge.js",
+   "enabled": true
+  },
+  {
+   "author": "Kotlinsyd",
+   "description": "Standalone on-device scraper — streams from VidBolt, no server involved.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/vidbolt.js",
+   "id": "vidbolt",
+   "name": "VidBolt",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "vidcloud",
+   "name": "VidCloud",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/vidcloud.js",
+   "enabled": true
+  },
+  {
+   "id": "vidiplay",
+   "name": "VidiPlay",
+   "version": "1.4.1",
+   "description": "VidiPlay (vidi-play) — Fast JSON-indexed Arabic, Turkish, foreign, and anime movies & series with TV-safe lookup and MP4/HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/vidiplay.js",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/vidiplay.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "mp4",
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en",
+    "tr"
+   ]
+  },
+  {
+   "author": "TJ-Plugins",
+   "description": "VidNest multi-server HLS and direct MKV streams with subtitles",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/vidnest.js",
+   "id": "vidnest",
+   "name": "VidNest",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.3"
+  },
+  {
+   "author": "Nuvio Team",
+   "description": "VidRock - 1080p 480p and 360p",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/vidrock.js",
+   "id": "vidrock",
+   "name": "🪨 VidRock",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "id": "vista",
+   "name": "Vista",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/vista.js",
+   "enabled": true
+  },
+  {
+   "id": "vitrix",
+   "name": "Vitrix.",
+   "description": "AniLight • Sub/Dub • Anime",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/vitrix.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "m3u8",
+    "mkv"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/vitrix.png",
+   "contentLanguage": [
+    "en",
+    "jp"
+   ]
+  },
+  {
+   "id": "vivi",
+   "name": "Vivi",
+   "description": "Anime",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/vivi.js",
+   "enabled": true
+  },
+  {
+   "author": "Public repo",
+   "description": "JS plug, unmodified from its public providers repo.",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/vixsrc.js",
+   "id": "vixsrc",
+   "name": "Vixsrc",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.4"
+  },
+  {
+   "author": "Gowaru",
+   "description": "Films et séries VF/VOSTFR via webflix.art (MP4 directs FastFlux + lecteurs Frembed/Zenix).",
+   "enabled": true,
+   "filename": "https://raw.githubusercontent.com/kotlinsyd/PlugX/main/providers/webflix.js",
+   "id": "webflix",
+   "name": "Webflix",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "version": "1.0.5"
+  },
+  {
+   "id": "wrenok",
+   "name": "Wrenok.",
+   "description": "Purstream • French & English",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/wrenok.js",
+   "enabled": true,
+   "formats": [
+    "m3u8",
+    "mp4"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/wrenok.png",
+   "contentLanguage": [
+    "en",
+    "fr"
+   ]
+  },
+  {
+   "id": "xebec",
+   "name": "Xebec",
+   "description": "Film",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/xebec.js",
+   "enabled": true
+  },
+  {
+   "id": "yacinetv",
+   "name": "Yacine TV",
+   "version": "1.4.1",
+   "description": "Yacine TV — Live Arabic, beIN Sports, Alkass, MBC, Kids, and entertainment TV channels via HLS playback.",
+   "filename": "https://akotv.sweenyxq.me/providers/yacinetv.js",
+   "supportedTypes": [
+    "movie"
+   ],
+   "enabled": true,
+   "hasSettings": true,
+   "logo": "https://akotv.sweenyxq.me/assets/logos/yacinetv.png",
+   "supportsExternalPlayer": true,
+   "formats": [
+    "m3u8"
+   ],
+   "contentLanguage": [
+    "ar",
+    "en",
+    "fr",
+    "tr"
+   ]
+  },
+  {
+   "id": "zephyr",
+   "name": "Zephyr",
+   "description": "Film • Dizi",
+   "version": "1.14.683",
+   "author": "izlelan",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://izlelan.com/providers/r/1.14.683/zephyr.js",
+   "enabled": true
+  },
+  {
+   "id": "zevran",
+   "name": "Zevran.",
+   "description": "TungTube  • Up-to 2160p • Mainstream",
+   "version": "1.1.0",
+   "author": "Eclipsia",
+   "supportedTypes": [
+    "movie",
+    "tv"
+   ],
+   "filename": "https://cdn.eclipsia.dpdns.org/providers/zevran.js",
+   "enabled": true,
+   "formats": [
+    "mp4",
+    "mkv",
+    "m3u8"
+   ],
+   "logo": "https://cdn.eclipsia.dpdns.org/zevran.png",
+   "contentLanguage": [
+    "en"
+   ]
+  },
+  {
+   "id": "zokoanime",
+   "name": "ZokoAnime",
+   "description": "Sub",
+   "version": "1.8.1",
+   "author": "izlelan",
+   "supportedTypes": [
+    "series",
+    "tv",
+    "movie"
+   ],
+   "filename": "https://anime-plugin.izlelan.com/providers/zokoanime.js",
+   "enabled": true
+  }
+ ]
+}
